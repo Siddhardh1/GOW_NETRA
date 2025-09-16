@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOW NETRA</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="intro-overlay" id="intro-overlay">
+        <h1 class="intro-title">GOW NETRA</h1>
+    </div>
+
+    <main class="container">
+        <div class="menu-container">
+            <div class="menu-icon" id="menu-icon">
+                <div class="line"></div>
+                <div class="line"></div>
+                <div class="line"></div>
+            </div>
+        </div>
+        
+        <section class="home-section active-section" id="home-section">
+            <h1 class="main-title">GOW NETRA</h1>
+            <p class="tagline">Breed Identification for Indian Cattle & Buffaloes</p>
+            <div class="upload-area">
+                <div class="button-container">
+                    <label for="file-upload" class="upload-button file-button">
+                        <img src="upload-icon.png" alt="Upload Icon" class="upload-icon">
+                        <span class="upload-text">Choose a Photo</span>
+                    </label>
+                    <input type="file" id="file-upload" accept="image/*" style="display: none;">
+                </div>
+            </div>
+            <p class="instruction-text">Tap to begin identifying the breed.</p>
+        </section>
+
+        <section class="results-section" id="results-section">
+            <div class="result-card">
+                <img src="#" alt="Uploaded Animal" class="uploaded-image" id="uploaded-preview">
+                <div class="result-details">
+                    <h2 class="result-title">Identified Breed:</h2>
+                    <p class="breed-name" id="breed-name">Fetching...</p>
+                    <p class="confidence-score" id="confidence-score"></p>
+                    <button class="confirm-button">Confirm & Register</button>
+                    <button class="try-again-button" onclick="window.location.reload();">Try Again</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-spinner"></div>
+        <p>Analyzing image...</p>
+        <p class="small-text">Please wait while we identify the breed.</p>
+    </div>
+
+    <div class="registration-popup" id="registration-popup">
+        <div class="popup-content">
+            <div class="checkmark-circle">
+                <span class="checkmark">&#10003;</span>
+            </div>
+            <p>Registered Successfully</p>
+        </div>
+    </div>
+
+    <div class="registered-section" id="registered-section">
+        <div class="registered-content">
+            <h2 class="registered-title">Registered Animals</h2>
+            <ul class="registered-list" id="registered-list">
+                </ul>
+            <button class="back-button" onclick="showSection('home-section');">Back</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,558 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap');
+
+/* Intro Animation Styles */
+.intro-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #fff; /* White background for a clean look */
+    z-index: 9999; /* Ensures it's on top of everything */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.intro-title {
+    font-family: 'Montserrat', sans-serif; /* Stylish, professional font */
+    font-size: 2.5rem;
+    color: #4CAF50;
+    text-transform: uppercase;
+    position: relative;
+    white-space: nowrap;
+    animation: zoom-in-once 1s ease-in-out forwards;
+}
+
+/* Keyframes for a simple zoom-in and fade-in */
+@keyframes zoom-in-once {
+    from {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Keyframes for the final zoom-out to reveal the content */
+@keyframes final-zoom-out {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(20); /* Zoom far away */
+        opacity: 0;
+    }
+}
+
+/* Class to trigger the zoom-out effect */
+.intro-zoom-out {
+    animation: final-zoom-out 1.5s ease-in forwards;
+}
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f0f2f5; 
+  color: #333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  background-image: url('cow.jpg'); 
+  background-size: cover; 
+  background-position: center; 
+  background-repeat: no-repeat; 
+  position: relative; 
+  overflow: hidden; 
+}
+
+body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(8px); 
+  -webkit-backdrop-filter: blur(8px); 
+  background-color: rgba(255, 255, 255, 0.5); 
+  z-index: 0;
+}
+
+.container {
+  background-color: rgba(255, 255, 255, 0.9); 
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 500px;
+  padding: 24px;
+  text-align: center;
+  position: relative; 
+  z-index: 1; 
+}
+
+.home-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.main-title {
+  font-size: 2.5rem;
+  color: #4CAF50;
+  margin-bottom: 8px;
+}
+
+.tagline {
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 32px;
+}
+
+.upload-area {
+  background-color: #e8f5e9;
+  border: 2px dashed #4CAF50;
+  border-radius: 12px;
+  width: 100%;
+  height: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.upload-area:hover {
+  background-color: #dcedc8;
+}
+
+.button-container {
+  display: flex;
+  gap: 15px; 
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.upload-button {
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 15px; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  text-align: center;
+}
+
+.upload-button:hover {
+  background-color: #388e3c;
+}
+
+.upload-icon {
+  width: 30px;
+  height: 30px;
+  filter: invert(100%);
+  margin-bottom: 5px;
+}
+
+.upload-text {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: white;
+  white-space: nowrap; 
+}
+
+.instruction-text {
+  font-size: 0.9rem;
+  color: #999;
+  margin-top: 16px;
+}
+
+.results-section {
+  display: none; 
+  flex-direction: column;
+  align-items: center;
+}
+
+.result-card {
+  width: 100%;
+  background-color: #f9f9f9; 
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+  max-height: 80vh; 
+  overflow-y: auto; 
+}
+
+.uploaded-image {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  max-width: 100%; 
+  height: auto;
+}
+
+.result-details {
+  text-align: left;
+  width: 100%;
+}
+
+.result-title {
+  font-size: 1.5rem;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.breed-name {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #2e7d32;
+  margin-bottom: 10px;
+}
+
+.confidence-score {
+  font-size: 1.1rem;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.confirm-button, .try-again-button {
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.confirm-button {
+  background-color: #4CAF50;
+  color: white;
+  margin-bottom: 10px;
+}
+
+.confirm-button:hover {
+  background-color: #388e3c;
+}
+
+.try-again-button {
+  background-color: #ddd;
+  color: #555;
+}
+
+.try-again-button:hover {
+  background-color: #ccc;
+}
+
+@media (max-width: 480px) {
+  body {
+      padding: 10px;
+  }
+  .container {
+      padding: 16px;
+  }
+  .main-title {
+      font-size: 2rem;
+  }
+  .result-title {
+      font-size: 1.2rem;
+  }
+  .breed-name {
+      font-size: 1.8rem;
+  }
+}
+
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.85);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000; 
+  text-align: center;
+  transition: opacity 0.3s ease-in-out;
+  opacity: 0; 
+  visibility: hidden;
+}
+
+.loading-overlay.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.loading-spinner {
+  border: 8px solid #f3f3f3;
+  border-top: 8px solid #4CAF50;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  animation: spin 1.5s linear infinite;
+  margin-bottom: 20px;
+}
+
+.loading-overlay p {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #4CAF50;
+}
+
+.loading-overlay .small-text {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: #666;
+  margin-top: 5px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Registration Pop-up Styles */
+.registration-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); 
+    display: none; 
+    justify-content: center;
+    align-items: center;
+    z-index: 1001;
+}
+
+.registration-popup.visible {
+    display: flex;
+}
+
+.popup-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    transform: scale(0.8);
+    opacity: 0;
+    transition: all 0.3s ease-in-out;
+}
+
+.registration-popup.visible .popup-content {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.checkmark-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #4CAF50;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 15px;
+}
+
+.checkmark {
+    font-size: 30px;
+    color: white;
+    font-weight: bold;
+}
+
+.popup-content p {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #333;
+}
+
+/* Menu Icon Styles */
+.menu-container {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 2; 
+}
+
+.menu-icon {
+    cursor: pointer;
+    width: 30px;
+    height: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.menu-icon .line {
+    width: 100%;
+    height: 3px;
+    background-color: #4CAF50;
+    border-radius: 5px;
+}
+
+/* Registered Animals Section Styles */
+.registered-section {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none; 
+    justify-content: center;
+    align-items: center;
+    z-index: 1; 
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+.registered-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background-color: rgba(255, 255, 255, 0.5);
+  z-index: -1;
+}
+
+.registered-content {
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 500px;
+    padding: 24px;
+    text-align: center;
+    position: relative;
+    max-height: 80vh;
+    overflow-y: auto;
+    z-index: 2;
+}
+
+.registered-title {
+    font-size: 2rem;
+    color: #4CAF50;
+    margin-bottom: 20px;
+}
+
+.registered-list {
+    list-style: none;
+    padding: 0;
+}
+
+.registered-item {
+    display: flex;
+    align-items: center;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.registered-item img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-right: 15px;
+}
+
+.registered-item-details {
+    text-align: left;
+}
+
+.registered-item-details p {
+    margin: 0;
+    font-size: 1rem;
+    color: #333;
+}
+
+.registered-item-details .breed-name {
+    font-weight: 600;
+    color: #2e7d32;
+}
+
+.back-button {
+    margin-top: 20px;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background-color: #ddd;
+    color: #555;
+    transition: background-color 0.3s;
+}
+
+.back-button:hover {
+    background-color: #ccc;
+}
+/* Styles for the three-dot menu and delete option */
+.registered-item {
+    position: relative; /* Make the parent item a positioning context */
+}
+
+.registered-item-menu {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    cursor: pointer;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #4CAF50;
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out;
+}
+
+.registered-item:hover .registered-item-menu {
+    opacity: 1; /* Show menu on hover */
+}
+
+.delete-option {
+    background-color: #f44336;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    font-weight: normal;
+    position: absolute;
+    top: 20px;
+    right: 0;
+    white-space: nowrap;
+    z-index: 10;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    display: none;
+}
+
+.delete-option:hover {
+    background-color: #d32f2f;
+}
